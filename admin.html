@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinity Shop - Admin Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">
+    INFINITY SHOP — ADMIN
+  </a>
+
+  <a href="index.html">Customer Website</a>
+
+  <span id="adminWho"></span>
+
+  <button id="logoutBtn" class="hidden">
+    লগআউট
+  </button>
+</header>
+
+<main>
+
+  <!-- ADMIN LOGIN -->
+  <section id="loginBox" class="panel auth">
+
+    <h2>Admin Login</h2>
+
+    <p>
+      শুধুমাত্র অনুমোদিত Admin অ্যাকাউন্ট প্রবেশ করতে পারবে।
+    </p>
+
+    <label for="email">Admin Email</label>
+    <input
+      id="email"
+      type="email"
+      placeholder="আপনার Admin Email"
+      autocomplete="username"
+      required
+    >
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      placeholder="আপনার Password"
+      autocomplete="current-password"
+      required
+    >
+
+    <button id="loginBtn" type="button">
+      লগইন করুন
+    </button>
+
+    <p id="loginMsg"></p>
+
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="dashboard" class="hidden">
+
+    <h2>Infinity Shop Admin Dashboard</h2>
+
+    <p>স্বাগতম! এখান থেকে আপনার অর্ডার ম্যানেজ করুন।</p>
+
+    <button id="refreshBtn" type="button">
+      Refresh Orders
+    </button>
+
+    <div id="orders"></div>
+
+  </section>
+
+</main>
+
+<footer>
+  INFINITY SHOP ADMIN
+</footer>
+
+<script type="module" src="admin.js"></script>
+
+</body>
+</html>
