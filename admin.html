@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10213d"><title>Infinity Shop — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+  <header class="site-header admin-header"><a class="brand" href="index.html"><span class="brand-mark">I</span><span><strong>INFINITY SHOP</strong><small>ADMIN CONTROL CENTER</small></span></a><div class="header-actions"><a class="back-link" href="index.html">← কাস্টমার ওয়েবসাইট</a><span id="adminWho" class="who"></span><button id="logoutBtn" class="secondary-btn hidden">লগআউট</button></div></header>
+  <main class="admin-main">
+    <section id="loginBox" class="panel auth-panel admin-login"><span class="eyebrow dark">SECURE ADMIN ACCESS</span><h1>অ্যাডমিন লগইন</h1><p class="muted">শুধুমাত্র অনুমোদিত অ্যাডমিন অ্যাকাউন্ট প্রবেশ করতে পারবে।</p>
+      <label for="email">Admin Email</label><input id="email" type="email" placeholder="আপনার Admin Email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" placeholder="আপনার Password" autocomplete="current-password" required>
+      <button id="loginBtn" class="primary-btn full" type="button">লগইন করুন</button><p id="loginMsg" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="admin-welcome"><div><span class="eyebrow">INFINITY SHOP MANAGEMENT</span><h1>অ্যাডমিন ড্যাশবোর্ড</h1><p>আপনার ওয়েবসাইট, পণ্য ও অর্ডার এখান থেকে পরিচালনা করুন।</p></div><button id="refreshBtn" class="secondary-btn">↻ রিফ্রেশ</button></div>
+      <div class="admin-tabs"><a href="#shopSettings">ওয়েবসাইট সেটিংস</a><a href="#productManager">পণ্য ম্যানেজমেন্ট</a><a href="#orderManager">অর্ডার</a></div>
+
+      <section id="shopSettings" class="panel admin-section"><div class="section-heading"><div><span class="eyebrow dark">WEBSITE CONTENT</span><h2>ওয়েবসাইটের তথ্য</h2><p class="muted">এখানে পরিবর্তন করলে কাস্টমার ওয়েবসাইটে দেখা যাবে।</p></div></div>
+        <div class="admin-form-grid">
+          <div><label for="shopNameInput">দোকানের নাম</label><input id="shopNameInput" maxlength="60" placeholder="INFINITY SHOP"></div>
+          <div><label for="taglineInput">ফুটারের ছোট লেখা</label><input id="taglineInput" maxlength="120" placeholder="আপনার পছন্দ, আমাদের যত্ন।"></div>
+          <div class="wide"><label for="noticeInput">উপরের নোটিশ / ঘোষণা</label><input id="noticeInput" maxlength="220" placeholder="যেমন: নতুন কালেকশন এসেছে — অর্ডার করুন"></div>
+          <div><label for="heroTitleInput">হোমপেজের বড় শিরোনাম</label><input id="heroTitleInput" maxlength="100"></div>
+          <div><label for="heroImageInput">হোমপেজের ছবির ফাইল পাথ</label><select id="heroImageInput"></select></div>
+          <div class="wide"><label for="heroDescriptionInput">হোমপেজের বর্ণনা</label><textarea id="heroDescriptionInput" rows="2" maxlength="240"></textarea></div>
+        </div>
+        <button id="saveSettingsBtn" class="primary-btn">ওয়েবসাইটের তথ্য সেভ করুন</button><span id="settingsMsg" class="inline-message" aria-live="polite"></span>
+      </section>
+
+      <section id="productManager" class="panel admin-section"><div class="section-heading"><div><span class="eyebrow dark">PRODUCT CATALOG</span><h2>পণ্য ম্যানেজমেন্ট</h2><p class="muted">নাম, দাম, বিবরণ ও GitHub-এ রাখা ছবির ফাইল বেছে নিন।</p></div><span id="productCount" class="collection-count">লোড হচ্ছে</span></div>
+        <form id="productForm" class="product-editor">
+          <input id="productId" type="hidden">
+          <div class="admin-form-grid">
+            <div><label for="productName">পণ্যের নাম *</label><input id="productName" required maxlength="90" placeholder="যেমন: Classic Handbag"></div>
+            <div><label for="productPrice">দাম (টাকা) *</label><input id="productPrice" required type="number" min="0" step="1" placeholder="850"></div>
+            <div><label for="productImage">ছবি নির্বাচন করুন *</label><select id="productImage" required></select></div>
+            <div><label for="productActive">পণ্যের অবস্থা</label><select id="productActive"><option value="true">ওয়েবসাইটে দেখাবে</option><option value="false">লুকানো থাকবে</option></select></div>
+            <div class="wide"><label for="productDescription">পণ্যের বিবরণ</label><textarea id="productDescription" rows="2" maxlength="240" placeholder="পণ্যের ছোট বিবরণ"></textarea></div>
+          </div>
+          <div class="editor-actions"><button id="saveProductBtn" class="primary-btn" type="submit">পণ্য সেভ করুন</button><button id="clearProductBtn" class="secondary-btn" type="button">নতুন পণ্য / ফর্ম খালি করুন</button><span id="productMsg" class="inline-message" aria-live="polite"></span></div>
+        </form>
+        <div id="productsAdminList" class="admin-product-list"><p class="muted">পণ্য লোড হচ্ছে...</p></div>
+      </section>
+
+      <section id="orderManager" class="panel admin-section"><div class="section-heading"><div><span class="eyebrow dark">CUSTOMER ORDERS</span><h2>কাস্টমারের অর্ডার</h2><p class="muted">অর্ডার কনফার্ম করার সময় প্রতিটি অর্ডারের পিকআপ ঠিকানা দিতে পারবেন।</p></div></div><div id="orders" class="admin-orders"><p class="muted">অর্ডার লোড হচ্ছে...</p></div></section>
+    </section>
+  </main>
+  <footer><div class="footer-brand">INFINITY SHOP ADMIN</div><small>শুধুমাত্র অনুমোদিত অ্যাডমিনের জন্য</small></footer>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

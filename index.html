@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10213d">
+  <meta name="description" content="Infinity Shop — প্রতিদিনের ব্যবহারের সুন্দর ও প্রয়োজনীয় ব্যাগ।">
+  <title>INFINITY SHOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="noticeBar" class="notice-bar hidden"><span class="notice-dot"></span><span id="noticeText"></span></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">I</span><span><strong id="shopName">INFINITY SHOP</strong><small>EVERYDAY BAGS, EVERYDAY EASE</small></span></a>
+    <nav class="main-nav"><a href="#collection">কালেকশন</a><a href="#my-orders">আমার অর্ডার</a></nav>
+    <div class="header-actions">
+      <span id="who" class="who"></span>
+      <button id="profileBtn" class="round-btn" aria-label="প্রোফাইল" title="প্রোফাইল">♙</button>
+      <div class="menu-wrap">
+        <button id="menuBtn" class="round-btn" aria-label="মেনু" title="মেনু">☰</button>
+        <div id="mainMenu" class="dropdown">
+          <button id="menuProfile">আমার প্রোফাইল</button>
+          <button id="menuSettings">সেটিংস</button>
+          <button id="menuOrders">আমার অর্ডার</button>
+          <a href="admin.html">অ্যাডমিন প্যানেল</a>
+          <button id="menuLogout" class="hidden">লগআউট</button>
+          <button id="menuDelete" class="danger hidden">অ্যাকাউন্ট ডিলিট</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">SIMPLE • PRACTICAL • EVERYDAY</span>
+        <h1 id="heroTitle">আপনার প্রতিদিনের সঙ্গী,<br><em>পছন্দের ব্যাগ</em></h1>
+        <p id="heroDescription">প্রতিদিনের ব্যবহারের জন্য সুন্দর, সহজ ও প্রয়োজনীয় ব্যাগ বেছে নিন Infinity Shop থেকে।</p>
+        <a class="primary-btn" href="#collection">কালেকশন দেখুন <span>→</span></a>
+        <div class="hero-note"><span>✓</span> সহজে অর্ডার করুন <span>•</span> যত্নসহকারে ডেলিভারি</div>
+      </div>
+      <div class="hero-visual"><div class="hero-orbit"></div><img id="heroImage" src="assets/products/hero-bag.webp" alt="Infinity Shop featured bag"></div>
+    </section>
+
+    <section class="trust-row" aria-label="সুবিধা">
+      <div><span class="trust-icon">◇</span><span><b>দৈনন্দিন ব্যবহার</b><small>সহজ ও প্রয়োজনীয় ডিজাইন</small></span></div>
+      <div><span class="trust-icon">♡</span><span><b>পছন্দের কালেকশন</b><small>বেছে নিন আপনার ব্যাগ</small></span></div>
+      <div><span class="trust-icon">✓</span><span><b>সহজ অর্ডার</b><small>ওয়েবসাইট থেকেই অর্ডার</small></span></div>
+    </section>
+
+    <section id="auth" class="panel auth-panel">
+      <div><span class="eyebrow dark">CUSTOMER ACCOUNT</span><h2>লগইন করে অর্ডার করুন</h2><p class="muted">অর্ডার করতে ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। নতুন হলে অ্যাকাউন্ট তৈরি করুন।</p></div>
+      <div class="auth-fields">
+        <label for="email">ইমেইল</label><input id="email" type="email" autocomplete="email" placeholder="আপনার ইমেইল">
+        <label for="password">পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষর">
+        <div class="auth-actions"><button id="loginBtn" class="primary-btn">লগইন</button><button id="registerBtn" class="secondary-btn">নতুন অ্যাকাউন্ট</button></div>
+        <p id="authMsg" class="message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="collection" class="collection-section">
+      <div class="section-heading"><div><span class="eyebrow dark">OUR COLLECTION</span><h2>আমাদের ব্যাগ কালেকশন</h2><p class="muted">সাধারণ, সুন্দর ও প্রতিদিনের ব্যবহারের উপযোগী ব্যাগ</p></div><span class="collection-count">২৫+ ডিজাইন</span></div>
+      <div id="products" class="product-grid"><p class="muted">প্রোডাক্ট লোড হচ্ছে...</p></div>
+    </section>
+
+    <section id="my-orders" class="hidden orders-section">
+      <div class="section-heading"><div><span class="eyebrow dark">YOUR PURCHASES</span><h2>আমার অর্ডার</h2><p class="muted">আপনার অর্ডারের বর্তমান অবস্থা এখানে দেখুন</p></div></div>
+      <div id="ordersList"></div>
+    </section>
+  </main>
+
+  <footer><div class="footer-brand" id="footerShopName">INFINITY SHOP</div><p id="footerTagline">আপনার পছন্দ, আমাদের যত্ন।</p><small>© 2026 INFINITY SHOP. All Rights Reserved.</small></footer>
+
+  <div class="modal" id="profileModal" aria-hidden="true"><div class="modal-card">
+    <div class="modal-head"><h2>আমার প্রোফাইল</h2><button class="close-btn" data-close="profileModal">✕</button></div>
+    <div class="setting-row"><b>ইমেইল</b><p id="profileEmail" class="muted">লগইন করা নেই</p></div>
+    <div class="setting-row"><b>অ্যাকাউন্ট আইডি</b><p id="profileUid" class="muted">—</p></div>
+    <button class="secondary-btn full" data-close="profileModal">বন্ধ করুন</button>
+  </div></div>
+
+  <div class="modal" id="settingsModal" aria-hidden="true"><div class="modal-card">
+    <div class="modal-head"><h2>⚙ সেটিংস</h2><button class="close-btn" data-close="settingsModal">✕</button></div>
+    <div class="setting-row"><b>ওয়েবসাইটের ব্যাকগ্রাউন্ড</b><p class="muted">নিচের ২৫টি থিম থেকে পছন্দ করুন।</p><div id="themeGrid" class="theme-grid"></div></div>
+    <div class="setting-row"><b>অ্যাকাউন্ট</b><button id="settingsLogout" class="secondary-btn full">লগআউট</button><button id="settingsDelete" class="danger-btn full">অ্যাকাউন্ট ডিলিট</button></div>
+    <p class="tiny muted">অ্যাকাউন্ট ডিলিট করতে পুনরায় পাসওয়ার্ড দিতে হতে পারে।</p>
+  </div></div>
+
+  <div class="modal" id="orderModal" aria-hidden="true"><div class="modal-card">
+    <div class="modal-head"><h2>অর্ডার ফর্ম</h2><button class="close-btn" data-close="orderModal">✕</button></div>
+    <form id="orderForm">
+      <input type="hidden" id="orderProductId">
+      <div class="setting-row"><b id="orderProductName">পণ্য</b><p id="orderUnitPrice" class="price">০ টাকা</p></div>
+      <label for="orderCustomerName">কাস্টমারের নাম *</label><input id="orderCustomerName" required maxlength="100" placeholder="আপনার পূর্ণ নাম">
+      <label for="orderPhone">মোবাইল নম্বর *</label><input id="orderPhone" required type="tel" inputmode="tel" maxlength="20" placeholder="01XXXXXXXXX">
+      <label for="orderAddress">সম্পূর্ণ ঠিকানা *</label><textarea id="orderAddress" required rows="3" maxlength="500" placeholder="গ্রাম/এলাকা, ইউনিয়ন/থানা, জেলা"></textarea>
+      <label for="orderQuantity">পরিমাণ *</label><input id="orderQuantity" type="number" min="1" max="99" value="1" required>
+      <div class="order-total"><span>মোট মূল্য</span><strong id="orderTotal">০ টাকা</strong></div>
+      <button type="submit" class="primary-btn full" id="submitOrderBtn">অর্ডার জমা দিন</button><p id="orderFormMsg" class="message" aria-live="polite"></p>
+    </form>
+  </div></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
